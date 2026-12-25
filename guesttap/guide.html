@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E3A5F">
+<title>GuestTap — Digital Welcome Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Leelawadee UI",sans-serif;
+  min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:radial-gradient(circle at 85% 12%,rgba(224,122,95,.14),transparent 45%),
+             linear-gradient(160deg,#FAF7F2 0%,#EFE8DC 100%);
+  color:#1E293B;
+}
+.wrap{width:100%;max-width:420px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 4px}
+.brand{font-size:13.5px;font-weight:800;color:#1E3A5F;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 4px rgba(22,163,74,.16)}
+.pill{font-size:11px;font-weight:700;color:#1E3A5F;background:rgba(30,58,95,.10);border:1px solid rgba(30,58,95,.22);padding:4px 10px;border-radius:999px}
+.hero{
+  background:linear-gradient(145deg,#1E3A5F 0%,#0F2540 100%);
+  border:1.5px solid rgba(217,179,115,.65);
+  border-radius:24px;padding:22px 20px;color:#F8FAFC;
+  box-shadow:0 18px 40px rgba(15,37,64,.24);
+}
+.vname{font-size:22px;font-weight:800;line-height:1.25}
+.vsub{font-size:13px;color:#CBD5E1;margin-top:4px}
+.wifi-box{
+  margin-top:16px;background:rgba(255,255,255,.10);border:1px solid rgba(217,179,115,.35);
+  border-radius:16px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.wlbl{font-size:11px;color:#FDE68A;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.wval{font-size:15px;font-weight:800;margin-top:2px}
+.btn-copy{
+  background:linear-gradient(135deg,#D97706,#F59E0B);color:#fff;border:none;border-radius:12px;
+  padding:9px 14px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.card{
+  margin-top:12px;background:#fff;border:1px solid #E6DEC8;border-radius:18px;
+  padding:15px 16px;box-shadow:0 6px 18px rgba(30,58,95,.07);
+}
+.ctitle{font-size:13px;font-weight:800;color:#1E3A5F;text-transform:uppercase;letter-spacing:.3px}
+.crow{font-size:14px;color:#334155;margin-top:6px;line-height:1.5;white-space:pre-line}
+.foot{text-align:center;font-size:11.5px;color:#64748B;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="dot"></span><span>GuestTap Welcome</span></div>
+    <div class="pill" id="badge">NFC Guide</div>
+  </div>
+  <div class="hero">
+    <div class="vname" id="vName">Villa Azure</div>
+    <div class="vsub" id="vOut">Check-out: 11:00 AM</div>
+    <div class="wifi-box">
+      <div>
+        <div class="wlbl" id="wLbl">Wi-Fi Network</div>
+        <div class="wval" id="wSsid">VillaAzure_5G</div>
+        <div style="font-size:12.5px;color:#E2E8F0;margin-top:2px" id="wPass">Pass: welcome2026</div>
+      </div>
+      <button class="btn-copy" id="btnCopy">Copy Pass</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle" id="rTitle">House Rules & Check-In</div>
+    <div class="crow" id="rBody"></div>
+  </div>
+  <div class="card">
+    <div class="ctitle" id="hTitle">Host Contact</div>
+    <div class="crow" id="hBody"></div>
+  </div>
+  <div class="foot" id="foot">Powered by GuestTap · Instant NFC Guest Guide</div>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var lang = (q.get('l') || (navigator.language||'').toLowerCase()).indexOf('th') === 0 ? 'th' : 'en';
+  var v = (q.get('v') || 'Villa Azure · Pool Suite').slice(0, 48);
+  var w = (q.get('w') || 'VillaAzure_5G').slice(0, 32);
+  var p = (q.get('p') || 'welcome2026').slice(0, 32);
+  var o = (q.get('o') || '11:00').slice(0, 16);
+  var h = (q.get('h') || 'LINE: @villaazure · 081-234-5678').slice(0, 60);
+  var r = (q.get('r') || (lang==='th' ? '• งดส่งเสียงดังหลัง 22:00 น.\n• งดสูบบุหรี่ภายในห้องพัก\n• ปิดแอร์และไฟก่อนเช็กเอาต์' : '• Quiet hours after 10:00 PM\n• No smoking indoors\n• Turn off AC & lights at check-out')).slice(0, 180);
+
+  document.getElementById('vName').textContent = v;
+  document.getElementById('vOut').textContent = (lang==='th' ? 'เวลาเช็กเอาต์: ' : 'Check-out: ') + o;
+  document.getElementById('wSsid').textContent = w;
+  document.getElementById('wPass').textContent = (lang==='th' ? 'รหัสผ่าน: ' : 'Password: ') + p;
+  document.getElementById('wLbl').textContent = lang==='th' ? 'Wi-Fi ที่พัก' : 'Guest Wi-Fi';
+  document.getElementById('badge').textContent = lang==='th' ? 'คู่มือต้อนรับ NFC' : 'NFC Guestbook';
+  document.getElementById('rTitle').textContent = lang==='th' ? 'กฎบ้าน & คู่มือเข้าพัก' : 'House Rules & Check-In';
+  document.getElementById('rBody').textContent = r;
+  document.getElementById('hTitle').textContent = lang==='th' ? 'ติดต่อเจ้าของที่พัก' : 'Host Contact';
+  document.getElementById('hBody').textContent = h;
+  var btn = document.getElementById('btnCopy');
+  btn.textContent = lang==='th' ? 'คัดลอกรหัส' : 'Copy Pass';
+  btn.onclick = function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(p);
+    btn.textContent = lang==='th' ? 'คัดลอกแล้ว!' : 'Copied!';
+    setTimeout(function(){ btn.textContent = lang==='th' ? 'คัดลอกรหัส' : 'Copy Pass'; }, 1800);
+  };
+})();
+</script>
+</body>
+</html>
