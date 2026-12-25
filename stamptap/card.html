@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2C1A11">
+<title>StampTap — Digital Loyalty Card</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Leelawadee UI",sans-serif;
+  min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(circle at 85% 10%,rgba(245,158,11,.18),transparent 45%),
+             radial-gradient(circle at 10% 90%,rgba(217,119,6,.12),transparent 45%),
+             linear-gradient(155deg,#FBF7F2 0%,#F2E8DA 100%);
+  color:#2C1A11;
+}
+.wrap{width:100%;max-width:400px}
+.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:0 4px}
+.brand-l{font-size:14px;font-weight:700;letter-spacing:.2px;color:#5C4030;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 4px rgba(22,163,74,.16)}
+.pill-ro{font-size:11px;font-weight:700;color:#15803D;background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.35);padding:4px 10px;border-radius:999px}
+.card{
+  background:linear-gradient(145deg,#3A2215 0%,#1E1008 100%);
+  border:1.5px solid rgba(245,158,11,.72);
+  border-radius:24px;padding:22px 20px 20px;
+  box-shadow:0 18px 42px rgba(44,26,17,.26),inset 0 1px 0 rgba(255,255,255,.12);
+  color:#FAF5F0;
+}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.shop{font-size:20px;font-weight:800;line-height:1.25}
+.cnt{font-size:15px;font-weight:800;color:#FBBF24;white-space:nowrap;padding-top:2px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin:20px 0 18px}
+.slot{
+  aspect-ratio:1/1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1.5px solid rgba(245,158,11,.35);background:rgba(255,255,255,.07);
+}
+.slot.on{
+  background:linear-gradient(135deg,#F59E0B 0%,#D97706 100%);
+  border-color:#FDE68A;box-shadow:0 4px 14px rgba(245,158,11,.35);
+}
+.slot.last{border-color:rgba(245,158,11,.85)}
+.slot svg{width:48%;height:48%;fill:#fff}
+.slot.last:not(.on) svg{width:38%;height:38%;fill:#FBBF24}
+.free-lbl{font-size:8.5px;font-weight:800;color:#FBBF24;letter-spacing:.4px;margin-top:1px}
+.mem-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(245,158,11,.30);
+  border-radius:14px;padding:9px 13px;font-size:13px;font-weight:600;
+}
+.status{
+  margin-top:14px;background:#fff;border:1px solid #EADFD0;border-radius:18px;
+  padding:15px 16px;box-shadow:0 6px 18px rgba(44,26,17,.07);
+}
+.st-title{font-size:15px;font-weight:800;color:#2C1A11}
+.st-title.ready{color:#B45309}
+.st-sub{font-size:13px;color:#786252;margin-top:4px;line-height:1.45}
+.foot{text-align:center;font-size:11.5px;color:#8C7563;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="brand-l"><span class="dot"></span><span>StampTap NFC Card</span></div>
+    <div class="pill-ro" id="badgeRo">NFC Verified</div>
+  </div>
+  <div class="card">
+    <div class="head">
+      <div class="shop" id="shopName">Artisan Cafe</div>
+      <div class="cnt" id="stampCnt">7 / 10</div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="mem-bar">
+      <span id="memberName">VIP Member</span>
+      <span id="rewardBadge" style="color:#FBBF24"></span>
+    </div>
+  </div>
+  <div class="status">
+    <div class="st-title" id="stTitle"></div>
+    <div class="st-sub" id="stSub"></div>
+  </div>
+  <div class="foot" id="footTxt">Powered by StampTap · Read-Only Customer View</div>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var lang = (q.get('l') || (navigator.language||'').toLowerCase()).indexOf('th') === 0 ? 'th' : 'en';
+  var shop = (q.get('s') || 'Artisan Cafe').slice(0, 40);
+  var name = (q.get('n') || (lang==='th' ? 'สมาชิก VIP' : 'VIP Member')).slice(0, 32);
+  var target = Math.max(3, Math.min(20, parseInt(q.get('t') || '10', 10) || 10));
+  var count = Math.max(0, Math.min(target, parseInt(q.get('c') || '0', 10) || 0));
+  var reward = (q.get('r') || (lang==='th' ? 'ฟรีเครื่องดื่ม 1 แก้ว' : '1 Free Drink')).slice(0, 50);
+
+  document.getElementById('shopName').textContent = shop;
+  document.getElementById('memberName').textContent = name;
+  document.getElementById('stampCnt').textContent = count + ' / ' + target + (lang==='th' ? ' แต้ม' : ' Stamps');
+  document.getElementById('badgeRo').textContent = lang==='th' ? 'บัตรสะสมแต้ม NFC' : 'NFC Loyalty';
+
+  var cupSvg = '<svg viewBox="0 0 24 24"><path d="M18.5 3H6c-1.1 0-2 .9-2 2v5.71c0 3.83 2.95 7.18 6.78 7.29 3.96.12 7.22-3.06 7.22-7v-1h.5c1.93 0 3.5-1.57 3.5-3.5S20.43 3 18.5 3zm0 5H18V5h.5c.83 0 1.5.67 1.5 1.5S19.33 8 18.5 8zM4 19h16v2H4v-2z"/></svg>';
+  var giftSvg = '<svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>';
+
+  var grid = document.getElementById('grid');
+  var slots = Math.min(10, target);
+  for(var i=0;i<slots;i++){
+    var div = document.createElement('div');
+    var on = i < count;
+    var isLast = (i === slots - 1);
+    div.className = 'slot' + (on ? ' on' : '') + (isLast ? ' last' : '');
+    if(on){
+      div.innerHTML = isLast ? giftSvg : cupSvg;
+    } else if(isLast){
+      div.innerHTML = giftSvg + '<span class="free-lbl">FREE</span>';
+    }
+    grid.appendChild(div);
+  }
+
+  var rem = Math.max(0, target - count);
+  var stT = document.getElementById('stTitle');
+  var stS = document.getElementById('stSub');
+  var rb = document.getElementById('rewardBadge');
+  if(rem === 0){
+    stT.className = 'st-title ready';
+    stT.textContent = lang==='th' ? 'ครบแต้มแล้ว! พร้อมแลกรับสิทธิ์ฟรี' : 'Card Full! Ready to Redeem Free Reward';
+    stS.textContent = (lang==='th' ? 'ยื่นบัตร NFC ใบนี้ให้พนักงานหน้าร้านเพื่อรับ: ' : 'Show this NFC card at the counter to claim: ') + reward;
+    rb.textContent = lang==='th' ? 'พร้อมแลกฟรี!' : 'READY!';
+  } else {
+    stT.textContent = lang==='th' ? ('สะสมอีก ' + rem + ' แต้ม รับสิทธิ์ฟรี!') : (rem + ' more stamp' + (rem>1?'s':'') + ' for your free reward!');
+    stS.textContent = (lang==='th' ? 'ของรางวัล: ' : 'Reward: ') + reward;
+    rb.textContent = lang==='th' ? ('อีก ' + rem + ' แต้ม') : (rem + ' left');
+  }
+  document.getElementById('footTxt').textContent = lang==='th'
+    ? 'แสดงผลจากชิปบัตร NFC · ยอดจริงยืนยันที่เครื่องหน้าร้าน'
+    : 'Read-Only NFC Card Display · Final balance verified at counter';
+})();
+</script>
+</body>
+</html>
