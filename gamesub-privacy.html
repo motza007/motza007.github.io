@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — GameSub</title>
+  <style>
+    :root { --bg:#070b12; --card:#0e1724; --border:#1e3440; --text:#f3f8f7; --muted:#9fb4be; --accent:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Leelawadee UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.68; padding:28px 16px; }
+    main { max-width:780px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:32px 28px; }
+    h1 { margin:0 0 8px; font-size:1.85rem; }
+    h2 { margin:26px 0 8px; font-size:1.15rem; color:var(--accent); }
+    p, li { color:var(--muted); }
+    .meta { font-size:0.9rem; color:#7c97a4; margin-bottom:20px; }
+    a { color:#6ee7b7; }
+    .badge { display:inline-block; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.45); color:#a7f3d0; border-radius:999px; padding:4px 12px; font-size:0.82rem; margin-bottom:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">100% On-Device Offline AI · Zero Ads · Zero AD_ID</div>
+    <h1>Privacy Policy — GameSub</h1>
+    <div class="meta">Effective Date: December 28, 2026 &middot; Developer: PM.Developer (motza007) &middot; Package: <code>com.pmdeveloper.gamesub</code></div>
+
+    <h2>1. Zero Data Collection &amp; Local AI Processing</h2>
+    <p>GameSub runs all optical character recognition (OCR) and language translation <strong>100% locally on your device</strong>. We do not upload, store, log, or transmit your screen captures, game footage, dialogue history, or translated text to any external server. No account or login is required.</p>
+
+    <h2>2. Zero Advertisements &amp; Zero Advertising ID</h2>
+    <p>GameSub contains <strong>no advertisements</strong>, includes <strong>no third-party ad SDKs</strong>, and does <strong>not</strong> access or collect the Android Advertising ID (<code>AD_ID</code>).</p>
+
+    <h2>3. Permissions Explained</h2>
+    <ul>
+      <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Used only to render the Region Lock reticle, floating Subtitle HUD, and right-edge control pill over your game when activated.</li>
+      <li><strong>Screen Capture (<code>MediaProjection</code>):</strong> Used strictly while you actively run live translation to read visible text inside your locked dialogue zone on-device. Frames are processed transiently in RAM and discarded immediately; nothing is recorded or uploaded. GameSub does not modify game files or use Accessibility Services.</li>
+      <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Required by Android to display the active foreground service notification while live translation is running so you can stop it anytime.</li>
+      <li><strong>Internet (<code>INTERNET</code>):</strong> Used solely to download offline ML Kit language packs on first use and verify Google Play Billing purchases.</li>
+    </ul>
+
+    <h2>4. Purchases &amp; Google Play Billing</h2>
+    <p>Optional One-Time Lifetime Pro upgrades (<code>gamesub_pro_lifetime</code>) are processed exclusively by Google Play Billing. PM.Developer does not receive or store your credit card or payment information.</p>
+
+    <h2>5. Children's Privacy</h2>
+    <p>GameSub does not knowingly collect personal information from anyone, including children under 13.</p>
+
+    <h2>6. Contact</h2>
+    <p>For privacy inquiries or support, email <a href="mailto:pmdeveloper.apps@gmail.com">pmdeveloper.apps@gmail.com</a>. Also see our <a href="https://motza007.github.io/gamesub-terms.html">Terms of Use (EULA)</a>.</p>
+  </main>
+</body>
+</html>
